@@ -9,6 +9,7 @@ tomcat.*/
 
 ### VS Code ###
 .vscode/
+CLAUDE.md
 
 ### Mac OS ###
 .DS_Store

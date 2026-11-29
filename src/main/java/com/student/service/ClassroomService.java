@@ -23,9 +23,9 @@ public interface ClassroomService {
     // TODO: Các method dưới đang trả về void, nên Servlet không biết thao tác thành công hay thất bại
     //   (trùng mã, không tìm thấy, lớp còn sinh viên...). Hãy chọn một cách báo kết quả, ví dụ:
     //   trả về boolean, trả về String thông báo lỗi, hay throw exception? Mỗi cách có ưu/nhược gì?
-    void addClassroom(String classroomId, String classroomName, Integer quantity);
+    void addClassroom(ClassroomDTO classroomDTO);
 
-    void updateClassroom(String classroomId, String classroomName, Integer quantity);
+    void updateClassroom(ClassroomDTO classroomDTO);
 
     void deleteClassroom(String classroomId);
 }

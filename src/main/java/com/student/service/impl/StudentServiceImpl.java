@@ -32,13 +32,13 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public void addStudent(Integer studentId, String name, Integer age, String classroomId) {
-        if (findById(studentId).isPresent()) {
+    public void addStudent(StudentDTO studentDTO) {
+        if (findById(studentDTO.getStudentId()).isPresent()) {
             // TODO: báo lỗi cho Servlet: "Ma sinh vien da ton tai!"
             return;
         }
 
-        Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId);
+        Optional<ClassroomDTO> classroomOptional = classroomService.findById(studentDTO.getClassroom().getClassroomId());
         if (classroomOptional.isEmpty()) {
             // TODO: báo lỗi cho Servlet: "Ma lop khong ton tai"
             return;
@@ -47,30 +47,30 @@ public class StudentServiceImpl implements StudentService {
 
         // TODO: lớp đã đủ sĩ số (classroom.getStudents().size() >= classroom.getQuantity()) thì sao?
 
-        StudentDTO student = new StudentDTO(studentId, name, age, classroom);
+        StudentDTO student = new StudentDTO(studentDTO.getStudentId(), studentDTO.getName(), studentDTO.getAge(), classroom);
         classroom.addStudent(student);
 
         StudentManagementConstant.allStudents.add(student);
     }
 
     @Override
-    public void updateStudent(Integer studentId, String newName, Integer newAge, String classroomId) {
-        Optional<StudentDTO> studentOptional = findById(studentId); // Optional chua obj sinh vien tim duoc
+    public void updateStudent(StudentDTO studentDTO) {
+        Optional<StudentDTO> studentOptional = findById(studentDTO.getStudentId()); // Optional chua obj sinh vien tim duoc
 
         if (studentOptional.isEmpty()) {
-            // TODO: báo lỗi cho Servlet: "Khong ton tai sinh vien voi id " + studentId
+            // TODO: báo lỗi cho Servlet: "Khong ton tai sinh vien voi id " + studentDTO.getStudentId()
             return;
         }
 
         StudentDTO updatedStudent = studentOptional.get(); // obj sinh vien
 
-        Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId); // Optional chua obj lop hoc moi
+        Optional<ClassroomDTO> classroomOptional = classroomService.findById(studentDTO.getClassroom().getClassroomId()); // Optional chua obj lop hoc moi
         if (classroomOptional.isEmpty()) {
             // TODO: báo lỗi cho Servlet: "Ma lop khong ton tai!"
             return;
         }
-        updatedStudent.setName(newName);
-        updatedStudent.setAge(newAge);
+        updatedStudent.setName(studentDTO.getName());
+        updatedStudent.setAge(studentDTO.getAge());
         ClassroomDTO newClassroom = classroomOptional.get(); // obj lop hoc moi
         ClassroomDTO oldClassroom = updatedStudent.getClassroom();
 

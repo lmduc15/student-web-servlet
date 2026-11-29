@@ -4,6 +4,9 @@
 
 - Người làm project là **Java Fresher** (đã biết JavaScript), đang học Java Core, OOP, Servlet, JSP, MVC.
 - Project chuyển từ bản console (`com.student` trong repo `lmduc15/java-learn`) sang Java Web.
+- Tầng `model`, `constant`, `service` đã port từ code console của người học: giữ nguyên logic,
+  chỉ thay input `Scanner` bằng tham số method và bỏ `System.out`. Những chỗ trước đây in thông báo
+  lỗi nay là TODO (chưa có cách báo kết quả về Servlet).
 - Mục tiêu là **hiểu và tự triển khai**, không phải chỉ có một app chạy được.
 - Trả lời bằng tiếng Việt, giữ thuật ngữ chuyên ngành bằng tiếng Anh.
 
@@ -19,7 +22,7 @@
 
 ## Không được làm (trừ khi người học yêu cầu rõ ràng)
 
-- Implement CRUD trong `StudentServiceImpl`, `ClassroomServiceImpl`.
+- Viết lại hoặc refactor lớn logic trong `StudentServiceImpl`, `ClassroomServiceImpl` (đây là code của người học).
 - Viết xử lý request/response trong Servlet.
 - Viết logic hiển thị dữ liệu trong JSP (EL, JSTL).
 - Tự động chuyển toàn bộ console service sang web service.
@@ -77,10 +80,9 @@ URL mapping hiện có: `/students` → `StudentServlet`, `/classrooms` → `Cla
 
 ## Checklist người học tự triển khai
 
-- [ ] Port field/getter/setter cho `StudentDTO`, `ClassroomDTO`.
-- [ ] Khai báo 2 `ArrayList` trong `StudentManagementConstant`.
-- [ ] Thiết kế lại method của `StudentService`, `ClassroomService` (không dùng `Scanner`/`System.out`).
-- [ ] Implement `ClassroomServiceImpl`, rồi `StudentServiceImpl`.
+- [x] Port model, constant, service từ bản console (đã xong, xem TODO trong từng file).
+- [ ] Chọn cách service báo kết quả thành công/thất bại cho Servlet, rồi xử lý các TODO "báo lỗi".
+- [ ] Bổ sung validate mà bản console giao cho `InputValidation` (rỗng, số âm, sĩ số tối đa).
 - [ ] `ClassroomServlet`: list, form thêm/sửa, xoá, xem sinh viên trong lớp.
 - [ ] `StudentServlet`: list, form thêm/sửa, xoá.
 - [ ] JSP: hiển thị dữ liệu bằng EL/JSTL, thông báo lỗi, form điền sẵn khi sửa.

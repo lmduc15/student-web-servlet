@@ -1,11 +1,60 @@
 package com.student.model;
 
-/**
- * Model lớp học.
- */
-public class ClassroomDTO {
+import java.util.ArrayList;
+import java.util.List;
 
-    // TODO: Port field, constructor, getter/setter từ project console (java-learn).
-    // TODO: Tên getter nên khớp với tên field (classroomId -> getClassroomId()).
-    //       Lý do: EL trong JSP, ví dụ ${classroom.classroomId}, tìm getter theo tên property.
+public class ClassroomDTO {
+    // TODO (convention): field là classroomId nhưng getter là getClassId().
+    //   Trong JSP, EL tìm theo tên getter: ${classroom.classId} chạy, ${classroom.classroomId} thì KHÔNG.
+    //   Cân nhắc đổi thành getClassroomId()/getClassroomName() cho khớp field (nhớ sửa chỗ gọi).
+    private String classroomId;
+    private String classroomName;
+    private Integer quantity;
+    private final List<StudentDTO> students = new ArrayList<>();
+
+    public ClassroomDTO() {
+    }
+
+    public ClassroomDTO(String classroomId, String classroomName, Integer quantity) {
+        this.classroomId = classroomId;
+        this.classroomName = classroomName;
+        this.quantity = quantity;
+    }
+
+    public String getClassId() {
+        return classroomId;
+    }
+
+    public String getClassName() {
+        return classroomName;
+    }
+
+    public void setClassName(String classroomName) {
+        this.classroomName = classroomName;
+    }
+
+    public Integer getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(Integer quantity) {
+        this.quantity = quantity;
+    }
+
+    public void addStudent(StudentDTO student) {
+        students.add(student);
+    }
+
+    public void removeStudent(StudentDTO student) {
+        students.remove(student);
+    }
+
+    public List<StudentDTO> getStudents() {
+        return students;
+    }
+
+    @Override
+    public String toString() {
+        return "Id: " + classroomId + ", Tên: " + classroomName + ", Sĩ số: " + quantity;
+    }
 }

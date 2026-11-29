@@ -1,14 +1,26 @@
 package com.student.service;
 
+import com.student.model.StudentDTO;
+
+import java.util.List;
+import java.util.Optional;
+
 /**
  * Business logic cho sinh viên. Không phụ thuộc vào HTTP hay JSP.
+ *
+ * Thay đổi so với bản console: input truyền vào qua tham số thay vì Scanner,
+ * showStudents() -> getStudents() trả về danh sách.
  */
 public interface StudentService {
 
-    // TODO: Thiết kế lại các method. Bản console dùng Scanner và System.out,
-    //       trên web thì không còn nữa. Hãy tự trả lời:
-    //   - Dữ liệu đầu vào (id, tên, tuổi, mã lớp) sẽ được truyền vào method bằng cách nào?
-    //   - Method "xem danh sách" nên in ra hay trả về dữ liệu? Trả về kiểu gì?
-    //   - Khi thao tác thất bại (trùng id, không tìm thấy lớp...), Servlet làm sao biết
-    //     để báo lỗi cho người dùng?
+    Optional<StudentDTO> findById(Integer studentId);
+
+    List<StudentDTO> getStudents();
+
+    // TODO: Giống ClassroomService: chọn cách báo kết quả thành công/thất bại cho Servlet.
+    void addStudent(Integer studentId, String name, Integer age, String classroomId);
+
+    void updateStudent(Integer studentId, String newName, Integer newAge, String classroomId);
+
+    void deleteStudent(Integer studentId);
 }

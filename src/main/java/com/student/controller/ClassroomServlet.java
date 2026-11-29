@@ -18,7 +18,8 @@ public class ClassroomServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
         // TODO: Danh sách lớp, form thêm, form sửa, trang chi tiết (sinh viên trong lớp).
-        // TODO: Forward tới /WEB-INF/views/classroom/...
+        // TODO: Dùng getClassrooms() cho trang danh sách; findById() + getStudents() cho trang chi tiết.
+        //       setAttribute rồi forward tới /WEB-INF/views/classroom/...
     }
 
     @Override

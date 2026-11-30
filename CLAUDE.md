@@ -43,7 +43,7 @@ Không thêm `tomcat-jasper-el` 10.1.x hay `jakarta.servlet-api` riêng: sẽ xu
 
 ## Build và chạy
 
-Chạy từ **thư mục gốc project** (vì `Main` dùng đường dẫn tương đối `src/main/webapp`):
+Chạy từ **thư mục gốc project** (vì `Main` dùng đường dẫn tương đối `student-app/src`):
 
 ```bash
 mvn clean compile        # kiểm tra build

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Jakarta EE 11 / Servlet 6.1 (tương thích Tomcat 11.0.x) -->
+<web-app xmlns="https://jakarta.ee/xml/ns/jakartaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+                             https://jakarta.ee/xml/ns/jakartaee/web-app_6_1.xsd"
+         version="6.1">
+
+    <display-name>Student Management Web</display-name>
+
+    <!-- ===== Student ===== -->
+    <servlet>
+        <servlet-name>StudentServlet</servlet-name>
+        <servlet-class>com.student.controller.StudentServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>StudentServlet</servlet-name>
+        <url-pattern>/students</url-pattern>
+    </servlet-mapping>
+
+    <!-- ===== Classroom ===== -->
+    <servlet>
+        <servlet-name>ClassroomServlet</servlet-name>
+        <servlet-class>com.student.controller.ClassroomServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ClassroomServlet</servlet-name>
+        <url-pattern>/classrooms</url-pattern>
+    </servlet-mapping>
+
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+    </welcome-file-list>
+</web-app>

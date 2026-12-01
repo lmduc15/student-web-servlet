@@ -57,25 +57,6 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.13.0</version>
             </plugin>
-
-            <!--
-                Chạy app: mvn compile exec:exec
-                Dùng exec:exec (JVM riêng, có java.class.path đầy đủ) thay vì exec:java
-                để Tomcat quét được file TLD của JSTL trên classpath.
-            -->
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.5.0</version>
-                <configuration>
-                    <executable>java</executable>
-                    <arguments>
-                        <argument>-classpath</argument>
-                        <classpath/>
-                        <argument>com.student.Main</argument>
-                    </arguments>
-                </configuration>
-            </plugin>
         </plugins>
     </build>
 </project>

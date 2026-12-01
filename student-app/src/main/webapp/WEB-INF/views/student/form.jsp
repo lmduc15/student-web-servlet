@@ -15,6 +15,43 @@
            (lớp nên là ô nhập text hay dropdown chọn từ danh sách lớp?) --%>
 <%-- TODO: Khi sửa, mã sinh viên có được phép đổi không? --%>
 
+<form action="${pageContext.request.contextPath}/students" method="post">
+
+    <input type="hidden" name="action" value="add">
+
+    <div>
+        <label for="studentId">Mã sinh viên:</label>
+        <input type="number" id="studentId" name="studentId" required>
+    </div>
+
+    <div>
+        <label for="name">Họ tên:</label>
+        <input type="text" id="name" name="name" required>
+    </div>
+
+    <div>
+        <label for="age">Tuổi:</label>
+        <input type="number" id="age" name="age" min="1" required>
+    </div>
+
+    <div>
+        <label for="classroomId">Lớp học:</label>
+        <select id="classroomId" name="classroomId" required>
+            <option value="">-- Chọn lớp học --</option>
+
+            <c:forEach var="classroom" items="${classrooms}">
+                <option value="${classroom.classroomId}">
+                    ${classroom.className}
+                </option>
+            </c:forEach>
+
+        </select>
+    </div>
+
+    <button type="submit">Thêm sinh viên</button>
+
+</form>
+
 <p><a href="${pageContext.request.contextPath}/students">Quay lại danh sách</a></p>
 </body>
 </html>

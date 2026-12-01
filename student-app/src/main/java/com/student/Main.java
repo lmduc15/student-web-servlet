@@ -15,7 +15,7 @@ public class Main {
 
     // Trỏ thẳng vào src/main/webapp để sửa JSP xong chỉ cần F5, không phải build lại.
     // Đường dẫn tương đối => phải chạy app từ thư mục gốc của project.
-    private static final String WEBAPP_DIR = "src/main/webapp";
+    private static final String WEBAPP_DIR = "student-app/src/main/webapp";
 
     // Thư mục làm việc của Tomcat (JSP đã compile...), để trong target/ cho dễ dọn.
     private static final String TOMCAT_BASE_DIR = "target/tomcat";

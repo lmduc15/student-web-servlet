@@ -76,7 +76,7 @@ public class StudentServlet extends HttpServlet {
             Integer studentId = Integer.valueOf(req.getParameter("studentId"));
             String name = req.getParameter("name");
             Integer age = Integer.valueOf(req.getParameter("age"));
-            String classroomId = req.getParameter("classroomId");
+            Integer classroomId = Integer.valueOf(req.getParameter("classroomId"));
 
             Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId);
 
@@ -93,7 +93,7 @@ public class StudentServlet extends HttpServlet {
             Integer studentId = Integer.valueOf(req.getParameter("studentId"));
             String name = req.getParameter("name");
             Integer age = Integer.valueOf(req.getParameter("age"));
-            String classroomId = req.getParameter("classroomId");
+            Integer classroomId = Integer.valueOf(req.getParameter("classroomId"));
 
             Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId);
 

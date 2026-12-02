@@ -17,9 +17,9 @@ public final class StudentManagementConstant {
     }
 
     static {
-        allClasses.add(new ClassroomDTO("C01", "Java Core", 30));
-        allClasses.add(new ClassroomDTO("C02", "Java Web", 25));
-        allClasses.add(new ClassroomDTO("C03", "Database", 20));
-        allClasses.add(new ClassroomDTO("C04", "Spring Boot", 25));
+        allClasses.add(new ClassroomDTO(1, "Java Core", 30));
+        allClasses.add(new ClassroomDTO(2, "Java Web", 25));
+        allClasses.add(new ClassroomDTO(3, "Database", 20));
+        allClasses.add(new ClassroomDTO(4, "Spring Boot", 25));
     }
 }

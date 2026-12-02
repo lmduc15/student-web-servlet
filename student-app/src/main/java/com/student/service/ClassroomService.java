@@ -16,7 +16,7 @@ import java.util.Optional;
  */
 public interface ClassroomService {
 
-    Optional<ClassroomDTO> findById(String classroomId);
+    Optional<ClassroomDTO> findById(Integer classroomId);
 
     List<ClassroomDTO> getClassrooms();
 
@@ -27,5 +27,5 @@ public interface ClassroomService {
 
     void updateClassroom(ClassroomDTO classroomDTO);
 
-    void deleteClassroom(String classroomId);
+    void deleteClassroom(Integer classroomId);
 }

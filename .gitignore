@@ -1,5 +1,6 @@
 target/
 tomcat.*/
+.env
 
 ### IntelliJ IDEA ###
 .idea/

@@ -14,7 +14,7 @@ public class ClassroomServiceImpl implements ClassroomService {
     }
 
     @Override
-    public Optional<ClassroomDTO> findById(String classroomId) {
+    public Optional<ClassroomDTO> findById(Integer classroomId) {
         for (ClassroomDTO classroom : StudentManagementConstant.allClasses) {
             if (classroom.getClassroomId().equals(classroomId)) {
                 return Optional.of(classroom);
@@ -55,7 +55,7 @@ public class ClassroomServiceImpl implements ClassroomService {
     }
 
     @Override
-    public void deleteClassroom(String classroomId) {
+    public void deleteClassroom(Integer classroomId) {
         Optional<ClassroomDTO> deletedClassroomOptional = findById(classroomId);
 
         if (deletedClassroomOptional.isEmpty()) {

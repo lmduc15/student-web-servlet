@@ -17,23 +17,61 @@
 <%-- TODO: Bảng danh sách sinh viên: Mã, Tên, Tuổi, Lớp, Thao tác (Sửa / Xoá) --%>
 <%-- TODO: Trường hợp danh sách rỗng thì hiển thị gì? --%>
 <%-- TODO: Nút Xoá nên gửi bằng GET hay POST? Vì sao? --%>
-<table border="1">
-        <thead>
+<p>
+    <a href="${pageContext.request.contextPath}/students?action=add">
+        + Thêm sinh viên
+    </a>
+</p>
+
+<c:choose>
+    <c:when test="${empty list}">
+        <p>Chưa có sinh viên nào.</p>
+    </c:when>
+
+    <c:otherwise>
+        <table border="1" cellpadding="8" cellspacing="0">
+            <thead>
             <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Age</th>
+                <th>Mã sinh viên</th>
+                <th>Họ tên</th>
+                <th>Tuổi</th>
+                <th>Lớp học</th>
+                <th>Thao tác</th>
             </tr>
-        </thead>
-        <tbody>
+            </thead>
+
+            <tbody>
             <c:forEach var="student" items="${list}">
                 <tr>
                     <td>${student.studentId}</td>
                     <td>${student.name}</td>
                     <td>${student.age}</td>
+                    <td>${student.classroom.className}</td>
+
+                    <td>
+                        <a href="${pageContext.request.contextPath}/students?action=edit&id=${student.studentId}">
+                            Sửa
+                        </a>
+
+                        <form action="${pageContext.request.contextPath}/students"
+                              method="post"
+                              style="display:inline;">
+
+                            <input type="hidden" name="action" value="delete">
+                            <input type="hidden" name="studentId"
+                                   value="${student.studentId}">
+
+                            <button type="submit"
+                                    onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?');">
+                                Xóa
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             </c:forEach>
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </c:otherwise>
+</c:choose>
 </body>
 </html>

@@ -32,11 +32,32 @@ public class StudentServlet extends HttpServlet {
         //       Làm sao phân biệt người dùng muốn trang nào? (gợi ý: request parameter)
         // TODO: Lấy dữ liệu từ service (getStudents, findById, classroomService.getClassrooms cho dropdown),
         //       setAttribute rồi forward tới /WEB-INF/views/student/...
-        List<ClassroomDTO> classroomDTOList = classroomService.getClassrooms();
-        req.setAttribute("classrooms", classroomDTOList);
-        resp.setContentType("text/html;charset=UTF-8");
-        req.getRequestDispatcher("/WEB-INF/views/student/form.jsp").forward(req, resp);
-//        resp.sendRedirect(req.getContextPath() + "/classroom");
+        String action = req.getParameter("action");
+
+        if (action == null) {
+            List<StudentDTO> studentDTOList = studentService.getStudents();
+            req.setAttribute("list", studentDTOList);
+            req.getRequestDispatcher("/WEB-INF/views/student/list.jsp").forward(req, resp);
+        } else if (action.equals("add")) {
+            List<ClassroomDTO> classroomDTOList = classroomService.getClassrooms();
+            req.setAttribute("classrooms", classroomDTOList);
+            req.getRequestDispatcher("/WEB-INF/views/student/form.jsp").forward(req, resp);
+        } else if (action.equals("edit")) {
+            Integer studentId = Integer.valueOf(req.getParameter("id"));
+
+            Optional<StudentDTO> studentDTOOptional = studentService.findById(studentId);
+
+            if (studentDTOOptional.isPresent()) {
+                StudentDTO studentDTO = studentDTOOptional.get();
+                List<ClassroomDTO> classroomDTOList = classroomService.getClassrooms();
+                req.setAttribute("student", studentDTO);
+                req.setAttribute("classrooms", classroomDTOList);
+                req.getRequestDispatcher("/WEB-INF/views/student/form.jsp").forward(req, resp);
+            } else {
+                resp.sendRedirect(req.getContextPath() + "/students");
+            }
+        }
+
     }
 
     @Override
@@ -46,13 +67,51 @@ public class StudentServlet extends HttpServlet {
         // TODO: Đọc parameter (luôn là String) -> chuyển kiểu -> gọi addStudent/updateStudent/deleteStudent.
         //       Nhập "abc" vào ô tuổi thì sao? (Bản console có InputValidation.readInt, web thì chưa có.)
         // TODO: Sau khi POST thành công nên forward hay redirect? Thử F5 sau khi thêm để thấy khác biệt.
-        Integer studentId = Integer.valueOf(req.getParameter("studentId"));
-        String name = req.getParameter("name");
-        Integer age = Integer.valueOf(req.getParameter("age"));
-        String classroomId = req.getParameter("classroomId");
-        Optional<ClassroomDTO> classroomDTOOptional = classroomService.findById(classroomId);
-        ClassroomDTO studentClass = classroomDTOOptional.get();
-        studentService.addStudent(new StudentDTO(studentId, name, age, studentClass));
+        req.setCharacterEncoding("UTF-8");
+
+        String action = req.getParameter("action");
+
+        if ("add".equals(action)) {
+
+            Integer studentId = Integer.valueOf(req.getParameter("studentId"));
+            String name = req.getParameter("name");
+            Integer age = Integer.valueOf(req.getParameter("age"));
+            String classroomId = req.getParameter("classroomId");
+
+            Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId);
+
+            if (classroomOptional.isPresent()) {
+                ClassroomDTO classroom = classroomOptional.get();
+
+                StudentDTO student = new StudentDTO(studentId, name, age, classroom);
+
+                studentService.addStudent(student);
+            }
+
+        } else if ("edit".equals(action)) {
+            // data lấy từ input sau khi submit được gửi trong request
+            Integer studentId = Integer.valueOf(req.getParameter("studentId"));
+            String name = req.getParameter("name");
+            Integer age = Integer.valueOf(req.getParameter("age"));
+            String classroomId = req.getParameter("classroomId");
+
+            Optional<ClassroomDTO> classroomOptional = classroomService.findById(classroomId);
+
+            if (classroomOptional.isPresent()) {
+                ClassroomDTO classroom = classroomOptional.get();
+
+                StudentDTO student = new StudentDTO(studentId, name, age, classroom);
+
+                studentService.updateStudent(student);
+            }
+
+        } else if ("delete".equals(action)) {
+
+            Integer studentId = Integer.valueOf(req.getParameter("studentId"));
+
+            studentService.deleteStudent(studentId);
+        }
+
         resp.sendRedirect(req.getContextPath() + "/students");
     }
 }

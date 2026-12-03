@@ -25,6 +25,10 @@ public class ClassroomDTO {
         return classroomId;
     }
 
+    public void setClassroomId(Integer classroomId) {
+        this.classroomId = classroomId;
+    }
+
     public String getClassName() {
         return classroomName;
     }

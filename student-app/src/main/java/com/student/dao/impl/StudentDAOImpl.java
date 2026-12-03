@@ -49,23 +49,25 @@ public class StudentDAOImpl implements StudentDAO {
     public List<StudentDTO> findAll() throws SQLException {
         List<StudentDTO> studentDTOList = new ArrayList<>();
         String sql = "SELECT * FROM students";
-        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
-            try (ResultSet rs = ps.executeQuery()) {
-                while (rs.next()) {
-                    Integer id = rs.getInt("student_id");
-                    String name = rs.getString("name");
-                    Integer age = rs.getInt("age");
-                    Integer classroomId = rs.getInt("classroom_id");
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
 
-                    Optional<ClassroomDTO> classroomDTOOptional = classroomDAO.findById(classroomId);
+            while (rs.next()) {
+                Integer id = rs.getInt("student_id");
+                String name = rs.getString("name");
+                Integer age = rs.getInt("age");
+                Integer classroomId = rs.getInt("classroom_id");
 
-                    if (classroomDTOOptional.isPresent()) {
-                        ClassroomDTO classroomDTO = classroomDTOOptional.get();
-                        StudentDTO studentDTO = new StudentDTO(id, name, age, classroomDTO);
-                        studentDTOList.add(studentDTO);
-                    }
+                Optional<ClassroomDTO> classroomDTOOptional = classroomDAO.findById(classroomId);
+
+                if (classroomDTOOptional.isPresent()) {
+                    ClassroomDTO classroomDTO = classroomDTOOptional.get();
+                    StudentDTO studentDTO = new StudentDTO(id, name, age, classroomDTO);
+                    studentDTOList.add(studentDTO);
                 }
             }
+
             return studentDTOList;
         }
     }

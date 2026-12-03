@@ -1,0 +1,129 @@
+package com.student.dao.impl;
+
+import com.student.config.DatabaseConnection;
+import com.student.dao.ClassroomDAO;
+import com.student.dao.StudentDAO;
+import com.student.model.ClassroomDTO;
+import com.student.model.StudentDTO;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+public class StudentDAOImpl implements StudentDAO {
+    private ClassroomDAO classroomDAO;
+
+    public StudentDAOImpl(ClassroomDAO classroomDAO) {
+        this.classroomDAO = classroomDAO;
+    }
+
+    public ClassroomDAO getClassroomDAO() {
+        return classroomDAO;
+    }
+
+    public void setClassroomDAO(ClassroomDAO classroomDAO) {
+        this.classroomDAO = classroomDAO;
+    }
+
+    @Override
+    public Optional<StudentDTO> findById(Integer studentId) throws SQLException {
+        String sql = "SELECT * FROM students WHERE student_id = ?";
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, studentId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    Integer id = rs.getInt("student_id");
+                    String name = rs.getString("name");
+                    Integer age = rs.getInt("age");
+                    Integer classroomId = rs.getInt("classroom_id");
+                    ClassroomDTO classroom = classroomDAO.findById(classroomId).orElse(null);
+                    return Optional.of(new StudentDTO(id, name, age, classroom));
+                }
+                return Optional.empty();
+            }
+        }
+    }
+
+    @Override
+    public List<StudentDTO> findAll() throws SQLException {
+        List<StudentDTO> studentDTOList = new ArrayList<>();
+        String sql = "SELECT * FROM students";
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Integer id = rs.getInt("student_id");
+                    String name = rs.getString("name");
+                    Integer age = rs.getInt("age");
+                    Integer classroomId = rs.getInt("classroom_id");
+
+                    Optional<ClassroomDTO> classroomDTOOptional = classroomDAO.findById(classroomId);
+
+                    if (classroomDTOOptional.isPresent()) {
+                        ClassroomDTO classroomDTO = classroomDTOOptional.get();
+                        StudentDTO studentDTO = new StudentDTO(id, name, age, classroomDTO);
+                        studentDTOList.add(studentDTO);
+                    }
+                }
+            }
+            return studentDTOList;
+        }
+    }
+
+    @Override
+    public void save(StudentDTO studentDTO) throws SQLException {
+        String sql = "INSERT INTO students (name, age, classroom_id) VALUES (?, ?, ?)";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, studentDTO.getName());
+            ps.setInt(2, studentDTO.getAge());
+            ps.setInt(3, studentDTO.getClassroom().getClassroomId());
+
+            int affectedRows = ps.executeUpdate();
+
+            if (affectedRows > 0) {
+                try (ResultSet rs = ps.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        Integer generatedId = rs.getInt(1);
+                        studentDTO.setStudentId(generatedId);
+                    }
+                }
+            }
+        }
+    }
+
+    @Override
+    public void update(StudentDTO studentDTO) throws SQLException {
+        String sql = """
+                UPDATE students
+                SET name = ?, age = ?, classroom_id = ?
+                WHERE student_id = ?
+                """;
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setString(1, studentDTO.getName());
+            ps.setInt(2, studentDTO.getAge());
+            ps.setInt(3, studentDTO.getClassroom().getClassroomId());
+            ps.setInt(4, studentDTO.getStudentId());
+
+            ps.executeUpdate();
+        }
+    }
+
+    @Override
+    public void deleteById(Integer studentId) throws SQLException {
+        String sql = "DELETE FROM students WHERE student_id = ?";
+
+        try (Connection connection = DatabaseConnection.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setInt(1, studentId);
+
+            ps.executeUpdate();
+        }
+    }
+}

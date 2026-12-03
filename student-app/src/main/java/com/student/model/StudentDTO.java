@@ -5,7 +5,6 @@ public class StudentDTO {
     private String name;
     private Integer age;
     private ClassroomDTO studentClass;
-
     public StudentDTO() {
 
     }
@@ -19,6 +18,10 @@ public class StudentDTO {
 
     public Integer getStudentId() {
         return studentId;
+    }
+
+    public void setStudentId(Integer studentId) {
+        this.studentId = studentId;
     }
 
     public String getName() {

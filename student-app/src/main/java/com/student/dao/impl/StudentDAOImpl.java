@@ -12,17 +12,9 @@ import java.util.List;
 import java.util.Optional;
 
 public class StudentDAOImpl implements StudentDAO {
-    private ClassroomDAO classroomDAO;
+    private final ClassroomDAO classroomDAO;
 
     public StudentDAOImpl(ClassroomDAO classroomDAO) {
-        this.classroomDAO = classroomDAO;
-    }
-
-    public ClassroomDAO getClassroomDAO() {
-        return classroomDAO;
-    }
-
-    public void setClassroomDAO(ClassroomDAO classroomDAO) {
         this.classroomDAO = classroomDAO;
     }
 

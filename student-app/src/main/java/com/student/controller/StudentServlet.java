@@ -1,5 +1,9 @@
 package com.student.controller;
 
+import com.student.dao.ClassroomDAO;
+import com.student.dao.StudentDAO;
+import com.student.dao.impl.ClassroomDAOImpl;
+import com.student.dao.impl.StudentDAOImpl;
 import com.student.model.ClassroomDTO;
 import com.student.model.StudentDTO;
 import com.student.service.ClassroomService;
@@ -19,9 +23,12 @@ import java.util.Optional;
  * Controller cho sinh viên, map tại /students (xem web.xml).
  */
 public class StudentServlet extends HttpServlet {
+    private final ClassroomDAO classroomDAO = new ClassroomDAOImpl();
 
-    private final StudentService studentService = new StudentServiceImpl();
-    private final ClassroomService classroomService = new ClassroomServiceImpl();
+    private final StudentDAO studentDAO = new StudentDAOImpl(classroomDAO);
+
+    private final ClassroomService classroomService = new ClassroomServiceImpl(classroomDAO, studentDAO);
+    private final StudentService studentService = new StudentServiceImpl(studentDAO, classroomService);
     // TODO: Servlet cần dùng StudentService và ClassroomService (ví dụ: lấy danh sách lớp cho form).
     //       Khai báo ở đâu? Lưu ý Tomcat chỉ tạo MỘT instance Servlet cho mọi request.
 

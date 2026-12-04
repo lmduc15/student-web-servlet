@@ -1,74 +1,80 @@
 package com.student.service.impl;
 
-import com.student.constant.StudentManagementConstant;
+import com.student.dao.ClassroomDAO;
+import com.student.dao.StudentDAO;
 import com.student.model.ClassroomDTO;
-import com.student.model.StudentDTO;
 import com.student.service.ClassroomService;
 
+import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
 public class ClassroomServiceImpl implements ClassroomService {
 
-    public ClassroomServiceImpl() {
+    private final ClassroomDAO classroomDAO;
+    private final StudentDAO studentDAO;
+
+    public ClassroomServiceImpl(ClassroomDAO classroomDAO, StudentDAO studentDAO) {
+        this.classroomDAO = classroomDAO;
+        this.studentDAO = studentDAO;
     }
 
-    @Override
+    @Override // xử lý nghiệp vụ, điều phối DAO, nếu sử dụng DAO ở Servlet thì Servlet sẽ phải biết cách truy vấn, và có thể xử lý cả Exception
     public Optional<ClassroomDTO> findById(Integer classroomId) {
-        for (ClassroomDTO classroom : StudentManagementConstant.allClasses) {
-            if (classroom.getClassroomId().equals(classroomId)) {
-                return Optional.of(classroom);
-            }
+        try {
+            return classroomDAO.findById(classroomId);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        return Optional.empty();
     }
 
     @Override
-    public List<ClassroomDTO> getClassrooms(    ) {
-        // Trước đây: in từng lớp kèm STT. Nay trả về list, JSP tự hiển thị (STT tính trong JSP).
-        return StudentManagementConstant.allClasses;
+    public List<ClassroomDTO> getClassrooms() {
+        try {
+            return classroomDAO.findAll();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
     public void addClassroom(ClassroomDTO classroomDTO) {
-        if (findById(classroomDTO.getClassroomId()).isPresent()) {
-            // TODO: báo lỗi cho Servlet: "Ma lop hoc da ton tai!"
-            return;
+        try {
+            classroomDAO.save(classroomDTO);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-        // TODO: validate thêm? (mã/tên rỗng, sĩ số <= 0). Bản console để InputValidation lo việc này.
-        StudentManagementConstant.allClasses.add(classroomDTO);
     }
 
     @Override
     public void updateClassroom(ClassroomDTO classroomDTO) {
-        Optional<ClassroomDTO> classroomOptional = findById(classroomDTO.getClassroomId()); // Optional chứa classroomDTO
-        if (classroomOptional.isEmpty()) {
-            // TODO: báo lỗi cho Servlet: "Ma lop hoc khong ton tai!"
-            return;
+        try {
+            Optional<ClassroomDTO> classroomOptional =
+                    classroomDAO.findById(classroomDTO.getClassroomId());
+
+            if (classroomOptional.isEmpty()) {
+                throw new IllegalArgumentException("Lop hoc khong ton tai!");
+            }
+
+            classroomDAO.update(classroomDTO);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-
-        ClassroomDTO classroom = classroomOptional.get(); // lấy ra object classroom
-
-        // TODO: sĩ số mới nhỏ hơn số sinh viên hiện có trong lớp thì có hợp lệ không?
-        classroom.setClassName(classroomDTO.getClassName());
-        classroom.setQuantity(classroomDTO.getQuantity());
     }
 
     @Override
     public void deleteClassroom(Integer classroomId) {
-        Optional<ClassroomDTO> deletedClassroomOptional = findById(classroomId);
-
-        if (deletedClassroomOptional.isEmpty()) {
-            // TODO: báo lỗi cho Servlet: "Ma lop hoc khong ton tai!"
-            return;
+        try {
+            Optional<ClassroomDTO> classroomOptional = classroomDAO.findById(classroomId);
+            if (classroomOptional.isEmpty()) {
+                throw new IllegalArgumentException("Lop hoc khong ton tai !");
+            }
+            if (studentDAO.existsByClassroomId(classroomId)){
+                throw new IllegalArgumentException("Lop hoc dang co sinh vien, khong the xoa ! !");
+            }
+            classroomDAO.deleteById(classroomId);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
         }
-
-        ClassroomDTO deletedClassroom = deletedClassroomOptional.get();
-        List<StudentDTO> studentList = deletedClassroom.getStudents();
-        if (!studentList.isEmpty()) {
-            // TODO: báo lỗi cho Servlet: "Lop con " + studentList.size() + " sinh vien, khong duoc phep xoa!"
-            return;
-        }
-        StudentManagementConstant.allClasses.remove(deletedClassroom);
     }
 }

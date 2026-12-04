@@ -19,6 +19,20 @@ public class StudentDAOImpl implements StudentDAO {
     }
 
     @Override
+    public Boolean existsByClassroomId(Integer classroomId) throws SQLException {
+        String sql = "SELECT EXISTS (SELECT 1 FROM students WHERE classroom_id = ?)";
+        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setInt(1, classroomId);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getBoolean(1);
+                }
+            }
+        }
+        return false;
+    }
+
+    @Override
     public Optional<StudentDTO> findById(Integer studentId) throws SQLException {
         String sql = "SELECT * FROM students WHERE student_id = ?";
         try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {

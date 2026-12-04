@@ -13,10 +13,11 @@ import java.util.Optional;
 public class StudentServiceImpl implements StudentService {
     // Bản console để default access (không có private). Theo convention, field nên là private.
     private final StudentDAO studentDAO;
-    private final ClassroomService classroomService = new ClassroomServiceImpl();
+    private final ClassroomService classroomService ;
 
-    public StudentServiceImpl(StudentDAO studentDAO) {
+    public StudentServiceImpl(StudentDAO studentDAO, ClassroomService classroomService) {
         this.studentDAO = studentDAO;
+        this.classroomService = classroomService;
     }
 
     @Override

@@ -5,9 +5,9 @@ import com.student.model.StudentDTO;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
-import java.util.Queue;
 
 public interface StudentDAO {
+    Boolean existsByClassroomId(Integer classroomId) throws SQLException;
     Optional<StudentDTO> findById(Integer studentId) throws SQLException;
     List<StudentDTO> findAll() throws SQLException;
     void save(StudentDTO studentDTO) throws SQLException;

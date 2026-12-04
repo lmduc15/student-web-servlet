@@ -1,11 +1,11 @@
 package com.student.dao.impl;
 
-import com.student.config.DatabaseConnection;
 import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
 import com.student.model.ClassroomDTO;
 import com.student.model.StudentDTO;
 
+import javax.sql.DataSource;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -13,15 +13,17 @@ import java.util.Optional;
 
 public class StudentDAOImpl implements StudentDAO {
     private final ClassroomDAO classroomDAO;
+    private final DataSource dataSource;
 
-    public StudentDAOImpl(ClassroomDAO classroomDAO) {
+    public StudentDAOImpl(ClassroomDAO classroomDAO, DataSource dataSource) {
         this.classroomDAO = classroomDAO;
+        this.dataSource = dataSource;
     }
 
     @Override
     public Boolean existsByClassroomId(Integer classroomId) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM students WHERE classroom_id = ?)";
-        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+        try (Connection connection = dataSource.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, classroomId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -35,7 +37,7 @@ public class StudentDAOImpl implements StudentDAO {
     @Override
     public Optional<StudentDTO> findById(Integer studentId) throws SQLException {
         String sql = "SELECT * FROM students WHERE student_id = ?";
-        try (Connection connection = DatabaseConnection.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+        try (Connection connection = dataSource.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, studentId);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
@@ -55,7 +57,7 @@ public class StudentDAOImpl implements StudentDAO {
     public List<StudentDTO> findAll() throws SQLException {
         List<StudentDTO> studentDTOList = new ArrayList<>();
         String sql = "SELECT * FROM students";
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -82,7 +84,7 @@ public class StudentDAOImpl implements StudentDAO {
     public void save(StudentDTO studentDTO) throws SQLException {
         String sql = "INSERT INTO students (name, age, classroom_id) VALUES (?, ?, ?)";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, studentDTO.getName());
@@ -110,7 +112,7 @@ public class StudentDAOImpl implements StudentDAO {
                 WHERE student_id = ?
                 """;
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setString(1, studentDTO.getName());
@@ -126,7 +128,7 @@ public class StudentDAOImpl implements StudentDAO {
     public void deleteById(Integer studentId) throws SQLException {
         String sql = "DELETE FROM students WHERE student_id = ?";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setInt(1, studentId);

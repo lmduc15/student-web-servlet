@@ -1,9 +1,9 @@
 package com.student.dao.impl;
 
-import com.student.config.DatabaseConnection;
 import com.student.dao.ClassroomDAO;
 import com.student.model.ClassroomDTO;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,12 +14,17 @@ import java.util.List;
 import java.util.Optional;
 
 public class ClassroomDAOImpl implements ClassroomDAO {
+    private final DataSource dataSource;
+
+    public ClassroomDAOImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
+    }
 
     @Override
     public Optional<ClassroomDTO> findById(Integer classroomId) throws SQLException {
         String sql = "SELECT * FROM classrooms WHERE classroom_id = ?";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setInt(1, classroomId);
@@ -43,7 +48,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
         List<ClassroomDTO> classroomDTOList = new ArrayList<>();
         String sql = "SELECT * FROM classrooms";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
@@ -63,7 +68,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
     public void save(ClassroomDTO classroomDTO) throws SQLException {
         String sql = "INSERT INTO classrooms (classroom_name, quantity) VALUES (?, ?)";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
             ps.setString(1, classroomDTO.getClassName());
@@ -89,7 +94,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
                 WHERE classroom_id = ?
                 """;
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setString(1, classroomDTO.getClassName());
@@ -104,7 +109,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
     public void deleteById(Integer classroomId) throws SQLException {
         String sql = "DELETE FROM classrooms WHERE classroom_id = ?";
 
-        try (Connection connection = DatabaseConnection.getConnection();
+        try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
             ps.setInt(1, classroomId);

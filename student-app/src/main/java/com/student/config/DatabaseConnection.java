@@ -1,14 +1,38 @@
 package com.student.config;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import com.zaxxer.hikari.HikariConfig;
+import com.zaxxer.hikari.HikariDataSource;
+
+import javax.sql.DataSource;
 
 public class DatabaseConnection {
+    private static HikariDataSource dataSource;
+
     private DatabaseConnection() {
     }
 
-    public static Connection getConnection() throws SQLException {
-        return DriverManager.getConnection("jdbc:mysql://localhost:3307/student_management", "student_app", System.getenv("MYSQL_PASSWORD"));
+    public static synchronized void initialize() {
+        if (dataSource == null) {
+            HikariConfig config = new HikariConfig();
+            config.setJdbcUrl("jdbc:mysql://localhost:3307/student_management");
+            config.setUsername("student_app");
+            config.setPassword(System.getenv("MYSQL_PASSWORD"));
+            config.setMaximumPoolSize(10);
+            dataSource  = new HikariDataSource(config);
+        }
+
+    }
+
+    public static DataSource getDataSource() {
+        if (dataSource == null) {
+            throw new IllegalStateException("Chua khoi tao pool !");
+        }
+        return dataSource;
+    }
+
+    public static void close() {
+        if (dataSource != null) {
+            dataSource.close();
+        }
     }
 }

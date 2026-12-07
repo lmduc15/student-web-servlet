@@ -11,6 +11,7 @@ tomcat.*/
 ### VS Code ###
 .vscode/
 CLAUDE.md
+REFACTOR_NOTES.md
 
 ### Mac OS ###
 .DS_Store

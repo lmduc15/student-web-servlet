@@ -1,4 +1,4 @@
-package com.student.controller;
+package com.student.controller.view;
 
 import com.student.config.DatabaseConnection;
 import com.student.dao.ClassroomDAO;
@@ -23,8 +23,13 @@ import java.util.Optional;
 
 /**
  * Controller cho sinh viên, map tại /students (xem web.xml).
+ *
+ * Đây là View Controller (package controller.view): phục vụ trình duyệt, trả về HTML bằng cách
+ * forward sang JSP (GET) hoặc redirect theo PRG (POST). Không trả JSON — việc đó sẽ thuộc
+ * REST Controller trong package controller.rest (chưa làm).
+ * Trước đây class này tên StudentServlet trong package controller; logic giữ nguyên.
  */
-public class StudentServlet extends HttpServlet {
+public class StudentViewController extends HttpServlet {
     private final DataSource dataSource = DatabaseConnection.getDataSource();
 
     private final ClassroomDAO classroomDAO = new ClassroomDAOImpl(dataSource);

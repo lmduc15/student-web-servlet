@@ -3,6 +3,7 @@ package com.student.service.impl;
 import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
 import com.student.model.ClassroomDTO;
+import com.student.model.StudentDTO;
 import com.student.service.ClassroomService;
 
 import java.sql.SQLException;
@@ -33,6 +34,19 @@ public class ClassroomServiceImpl implements ClassroomService {
     public List<ClassroomDTO> getClassrooms() {
         try {
             return classroomDAO.findAll();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    @Override
+    public List<StudentDTO> getStudentsInClassroom(Integer classroomId) {
+        if (classroomId == null) {
+            throw new IllegalArgumentException("Classroom ID khong hop le!");
+        }
+
+        try {
+            return studentDAO.findByClassroomId(classroomId);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }

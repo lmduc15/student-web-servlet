@@ -8,23 +8,28 @@
 
     <display-name>Student Management Web</display-name>
 
+<!--    Embedded Tomcat (xem Main) không quét annotation @WebListener trong target/classes-->
+    <listener>
+        <listener-class>com.student.config.DatabaseContextListener</listener-class>
+    </listener>
+
     <!-- ===== Student ===== -->
     <servlet>
-        <servlet-name>StudentServlet</servlet-name>
-        <servlet-class>com.student.controller.StudentServlet</servlet-class>
+        <servlet-name>StudentViewController</servlet-name>
+        <servlet-class>com.student.controller.view.StudentViewController</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>StudentServlet</servlet-name>
+        <servlet-name>StudentViewController</servlet-name>
         <url-pattern>/students</url-pattern>
     </servlet-mapping>
 
     <!-- ===== Classroom ===== -->
     <servlet>
-        <servlet-name>ClassroomServlet</servlet-name>
-        <servlet-class>com.student.controller.ClassroomServlet</servlet-class>
+        <servlet-name>ClassroomViewController</servlet-name>
+        <servlet-class>com.student.controller.view.ClassroomViewController</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>ClassroomServlet</servlet-name>
+        <servlet-name>ClassroomViewController</servlet-name>
         <url-pattern>/classrooms</url-pattern>
     </servlet-mapping>
 

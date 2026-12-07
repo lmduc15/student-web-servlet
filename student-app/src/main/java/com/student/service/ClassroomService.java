@@ -1,6 +1,7 @@
 package com.student.service;
 
 import com.student.model.ClassroomDTO;
+import com.student.model.StudentDTO;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +20,11 @@ public interface ClassroomService {
     Optional<ClassroomDTO> findById(Integer classroomId);
 
     List<ClassroomDTO> getClassrooms();
+
+    // Ghi chú: comment đầu file nói "dùng findById() rồi getStudents()" — đúng với bản in-memory.
+    // Khi chuyển sang DB, ClassroomDAO chỉ đọc bảng classrooms nên getStudents() luôn rỗng;
+    // vì vậy cần method riêng truy vấn bảng students theo classroom_id.
+    List<StudentDTO> getStudentsInClassroom(Integer classroomId);
 
     // TODO: Các method dưới đang trả về void, nên Servlet không biết thao tác thành công hay thất bại
     //   (trùng mã, không tìm thấy, lớp còn sinh viên...). Hãy chọn một cách báo kết quả, ví dụ:

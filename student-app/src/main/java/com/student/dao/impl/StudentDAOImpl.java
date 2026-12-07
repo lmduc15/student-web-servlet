@@ -118,6 +118,53 @@ public class StudentDAOImpl implements StudentDAO {
     }
 
     @Override
+    public List<StudentDTO> findByClassroomId(Integer classroomId) throws SQLException {
+        List<StudentDTO> studentDTOList = new ArrayList<>();
+
+        // Giống findAll() nhưng thêm WHERE lọc theo lớp; giá trị truyền qua dấu ? (không nối chuỗi).
+        String sql = """
+                SELECT
+                    s.student_id,
+                    s.name,
+                    s.age,
+                    c.classroom_id,
+                    c.classroom_name,
+                    c.quantity
+                FROM students s
+                INNER JOIN classrooms c
+                    ON s.classroom_id = c.classroom_id
+                WHERE s.classroom_id = ?
+                """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
+            ps.setInt(1, classroomId);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    ClassroomDTO classroom = new ClassroomDTO(
+                            rs.getInt("classroom_id"),
+                            rs.getString("classroom_name"),
+                            rs.getInt("quantity")
+                    );
+
+                    StudentDTO student = new StudentDTO(
+                            rs.getInt("student_id"),
+                            rs.getString("name"),
+                            rs.getInt("age"),
+                            classroom
+                    );
+
+                    studentDTOList.add(student);
+                }
+            }
+        }
+
+        return studentDTOList;
+    }
+
+    @Override
     public void save(StudentDTO studentDTO) throws SQLException {
         String sql = "INSERT INTO students (name, age, classroom_id) VALUES (?, ?, ?)";
 

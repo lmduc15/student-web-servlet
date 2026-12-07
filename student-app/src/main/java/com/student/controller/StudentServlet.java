@@ -1,5 +1,6 @@
 package com.student.controller;
 
+import com.student.config.DatabaseConnection;
 import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
 import com.student.dao.impl.ClassroomDAOImpl;
@@ -15,6 +16,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
+import javax.sql.DataSource;
 import java.io.IOException;
 import java.util.List;
 import java.util.Optional;
@@ -23,9 +25,11 @@ import java.util.Optional;
  * Controller cho sinh viên, map tại /students (xem web.xml).
  */
 public class StudentServlet extends HttpServlet {
-    private final ClassroomDAO classroomDAO = new ClassroomDAOImpl();
+    private final DataSource dataSource = DatabaseConnection.getDataSource();
 
-    private final StudentDAO studentDAO = new StudentDAOImpl(classroomDAO);
+    private final ClassroomDAO classroomDAO = new ClassroomDAOImpl(dataSource);
+
+    private final StudentDAO studentDAO = new StudentDAOImpl(classroomDAO, dataSource);
 
     private final ClassroomService classroomService = new ClassroomServiceImpl(classroomDAO, studentDAO);
     private final StudentService studentService = new StudentServiceImpl(studentDAO, classroomService);

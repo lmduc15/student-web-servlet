@@ -29,7 +29,7 @@ public class StudentServlet extends HttpServlet {
 
     private final ClassroomDAO classroomDAO = new ClassroomDAOImpl(dataSource);
 
-    private final StudentDAO studentDAO = new StudentDAOImpl(classroomDAO, dataSource);
+    private final StudentDAO studentDAO = new StudentDAOImpl(dataSource);
 
     private final ClassroomService classroomService = new ClassroomServiceImpl(classroomDAO, studentDAO);
     private final StudentService studentService = new StudentServiceImpl(studentDAO, classroomService);

@@ -8,6 +8,7 @@ import jakarta.servlet.annotation.WebListener;
 public class DatabaseContextListener implements ServletContextListener{
     @Override
     public void contextInitialized(ServletContextEvent sce) {
+        //Tomcat khởi động ứng dụng thif tạo pool
         DatabaseConnection.initialize();
     }
 

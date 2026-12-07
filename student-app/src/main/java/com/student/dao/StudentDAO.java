@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface StudentDAO {
-    Boolean existsByClassroomId(Integer classroomId) throws SQLException;
+    boolean existsByClassroomId(Integer classroomId) throws SQLException;
     Optional<StudentDTO> findById(Integer studentId) throws SQLException;
     List<StudentDTO> findAll() throws SQLException;
     void save(StudentDTO studentDTO) throws SQLException;

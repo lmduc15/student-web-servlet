@@ -1,6 +1,5 @@
 package com.student.dao.impl;
 
-import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
 import com.student.model.ClassroomDTO;
 import com.student.model.StudentDTO;
@@ -12,16 +11,14 @@ import java.util.List;
 import java.util.Optional;
 
 public class StudentDAOImpl implements StudentDAO {
-    private final ClassroomDAO classroomDAO;
     private final DataSource dataSource;
 
-    public StudentDAOImpl(ClassroomDAO classroomDAO, DataSource dataSource) {
-        this.classroomDAO = classroomDAO;
+    public StudentDAOImpl(DataSource dataSource) {
         this.dataSource = dataSource;
     }
 
     @Override
-    public Boolean existsByClassroomId(Integer classroomId) throws SQLException {
+    public boolean existsByClassroomId(Integer classroomId) throws SQLException {
         String sql = "SELECT EXISTS (SELECT 1 FROM students WHERE classroom_id = ?)";
         try (Connection connection = dataSource.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
             ps.setInt(1, classroomId);
@@ -36,48 +33,88 @@ public class StudentDAOImpl implements StudentDAO {
 
     @Override
     public Optional<StudentDTO> findById(Integer studentId) throws SQLException {
-        String sql = "SELECT * FROM students WHERE student_id = ?";
-        try (Connection connection = dataSource.getConnection(); PreparedStatement ps = connection.prepareStatement(sql)) {
+        String sql = """
+                SELECT
+                    s.student_id,
+                    s.name,
+                    s.age,
+                    c.classroom_id,
+                    c.classroom_name,
+                    c.quantity
+                FROM students s
+                INNER JOIN classrooms c
+                    ON s.classroom_id = c.classroom_id
+                WHERE s.student_id = ?
+                """;
+
+        try (Connection connection = dataSource.getConnection();
+             PreparedStatement ps = connection.prepareStatement(sql)) {
+
             ps.setInt(1, studentId);
+
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
-                    Integer id = rs.getInt("student_id");
-                    String name = rs.getString("name");
-                    Integer age = rs.getInt("age");
-                    Integer classroomId = rs.getInt("classroom_id");
-                    ClassroomDTO classroom = classroomDAO.findById(classroomId).orElse(null);
-                    return Optional.of(new StudentDTO(id, name, age, classroom));
+                    ClassroomDTO classroom = new ClassroomDTO(
+                            rs.getInt("classroom_id"),
+                            rs.getString("classroom_name"),
+                            rs.getInt("quantity")
+                    );
+
+                    StudentDTO student = new StudentDTO(
+                            rs.getInt("student_id"),
+                            rs.getString("name"),
+                            rs.getInt("age"),
+                            classroom
+                    );
+
+                    return Optional.of(student);
                 }
-                return Optional.empty();
             }
         }
+
+        return Optional.empty();
     }
 
     @Override
     public List<StudentDTO> findAll() throws SQLException {
         List<StudentDTO> studentDTOList = new ArrayList<>();
-        String sql = "SELECT * FROM students";
+
+        String sql = """
+                SELECT
+                    s.student_id,
+                    s.name,
+                    s.age,
+                    c.classroom_id,
+                    c.classroom_name,
+                    c.quantity
+                FROM students s
+                INNER JOIN classrooms c
+                    ON s.classroom_id = c.classroom_id
+                """;
+
         try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                Integer id = rs.getInt("student_id");
-                String name = rs.getString("name");
-                Integer age = rs.getInt("age");
-                Integer classroomId = rs.getInt("classroom_id");
+                ClassroomDTO classroom = new ClassroomDTO(
+                        rs.getInt("classroom_id"),
+                        rs.getString("classroom_name"),
+                        rs.getInt("quantity")
+                );
 
-                Optional<ClassroomDTO> classroomDTOOptional = classroomDAO.findById(classroomId);
+                StudentDTO student = new StudentDTO(
+                        rs.getInt("student_id"),
+                        rs.getString("name"),
+                        rs.getInt("age"),
+                        classroom
+                );
 
-                if (classroomDTOOptional.isPresent()) {
-                    ClassroomDTO classroomDTO = classroomDTOOptional.get();
-                    StudentDTO studentDTO = new StudentDTO(id, name, age, classroomDTO);
-                    studentDTOList.add(studentDTO);
-                }
+                studentDTOList.add(student);
             }
-
-            return studentDTOList;
         }
+
+        return studentDTOList;
     }
 
     @Override

@@ -19,7 +19,8 @@ public class ClassroomServiceImpl implements ClassroomService {
         this.studentDAO = studentDAO;
     }
 
-    @Override // xử lý nghiệp vụ, điều phối DAO, nếu sử dụng DAO ở Servlet thì Servlet sẽ phải biết cách truy vấn, và có thể xử lý cả Exception
+    @Override
+    // xử lý nghiệp vụ, điều phối DAO, nếu sử dụng DAO ở Servlet thì Servlet sẽ phải biết cách truy vấn, và có thể xử lý cả Exception
     public Optional<ClassroomDTO> findById(Integer classroomId) {
         try {
             return classroomDAO.findById(classroomId);
@@ -37,8 +38,15 @@ public class ClassroomServiceImpl implements ClassroomService {
         }
     }
 
+
     @Override
     public void addClassroom(ClassroomDTO classroomDTO) {
+        if (classroomDTO == null
+                || classroomDTO.getClassName() == null
+                || classroomDTO.getClassName().isBlank()) {
+            throw new IllegalArgumentException("Thong tin lop hoc khong hop le!");
+        }
+
         try {
             classroomDAO.save(classroomDTO);
         } catch (SQLException e) {
@@ -48,6 +56,13 @@ public class ClassroomServiceImpl implements ClassroomService {
 
     @Override
     public void updateClassroom(ClassroomDTO classroomDTO) {
+        if (classroomDTO == null
+                || classroomDTO.getClassroomId() == null
+                || classroomDTO.getClassName() == null
+                || classroomDTO.getClassName().isBlank()) {
+            throw new IllegalArgumentException("Thong tin lop hoc khong hop le!");
+        }
+
         try {
             Optional<ClassroomDTO> classroomOptional =
                     classroomDAO.findById(classroomDTO.getClassroomId());
@@ -64,17 +79,27 @@ public class ClassroomServiceImpl implements ClassroomService {
 
     @Override
     public void deleteClassroom(Integer classroomId) {
+        if (classroomId == null) {
+            throw new IllegalArgumentException("Classroom ID khong hop le!");
+        }
+
         try {
-            Optional<ClassroomDTO> classroomOptional = classroomDAO.findById(classroomId);
+            Optional<ClassroomDTO> classroomOptional =
+                    classroomDAO.findById(classroomId);
+
             if (classroomOptional.isEmpty()) {
-                throw new IllegalArgumentException("Lop hoc khong ton tai !");
+                throw new IllegalArgumentException("Lop hoc khong ton tai!");
             }
-            if (studentDAO.existsByClassroomId(classroomId)){
-                throw new IllegalArgumentException("Lop hoc dang co sinh vien, khong the xoa ! !");
+
+            if (studentDAO.existsByClassroomId(classroomId)) {
+                throw new IllegalArgumentException(
+                        "Lop hoc dang co sinh vien, khong the xoa!");
             }
+
             classroomDAO.deleteById(classroomId);
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
+
 }

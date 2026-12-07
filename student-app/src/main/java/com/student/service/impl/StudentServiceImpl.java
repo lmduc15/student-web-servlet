@@ -40,6 +40,9 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public void addStudent(StudentDTO studentDTO) {
+        if (studentDTO == null || studentDTO.getClassroom() == null) {
+            throw new IllegalArgumentException("Thong tin sinh vien khong hop le!");
+        }
         Integer classroomId = studentDTO.getClassroom().getClassroomId();
         Optional<ClassroomDTO> classroomDTOOptional = classroomService.findById(classroomId);
         if (classroomDTOOptional.isEmpty()){
@@ -54,6 +57,12 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public void updateStudent(StudentDTO studentDTO) {
+        if (studentDTO == null
+                || studentDTO.getStudentId() == null
+                || studentDTO.getClassroom() == null
+                || studentDTO.getClassroom().getClassroomId() == null) {
+            throw new IllegalArgumentException("Thong tin sinh vien khong hop le!");
+        }
         try {
             Optional<StudentDTO> studentOptional = studentDAO.findById(studentDTO.getStudentId()); // Optional chua obj sinh vien tim duoc
 

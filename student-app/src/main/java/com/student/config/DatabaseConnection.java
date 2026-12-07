@@ -11,6 +11,7 @@ public class DatabaseConnection {
     private DatabaseConnection() {
     }
 
+    // synchronized: tránh nhiều luồng cùng khởi tạo pool đồng thời
     public static synchronized void initialize() {
         if (dataSource == null) {
             HikariConfig config = new HikariConfig();
@@ -33,6 +34,7 @@ public class DatabaseConnection {
     public static void close() {
         if (dataSource != null) {
             dataSource.close();
+            dataSource = null;
         }
     }
 }

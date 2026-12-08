@@ -13,7 +13,8 @@ import java.util.Optional;
  * - Input trước đây đọc bằng Scanner bên trong method, nay được truyền vào qua tham số
  *   (Servlet sẽ đọc từ request rồi truyền vào).
  * - showClassrooms() (in ra console) -> getClassrooms() (trả về danh sách cho Servlet đưa sang JSP).
- * - Bỏ showStudentInClass(): Servlet dùng findById() rồi classroom.getStudents() là đủ.
+ * - showStudentInClass() -> getStudentsInClassroom(): bản console lấy danh sách có sẵn trong object lớp;
+ *   bản MySQL truy vấn bảng students theo classroom_id.
  */
 public interface ClassroomService {
 
@@ -21,9 +22,7 @@ public interface ClassroomService {
 
     List<ClassroomDTO> getClassrooms();
 
-    // Ghi chú: comment đầu file nói "dùng findById() rồi getStudents()" — đúng với bản in-memory.
-    // Khi chuyển sang DB, ClassroomDAO chỉ đọc bảng classrooms nên getStudents() luôn rỗng;
-    // vì vậy cần method riêng truy vấn bảng students theo classroom_id.
+    // Sinh viên thuộc một lớp (lớp chưa có ai -> list rỗng).
     List<StudentDTO> getStudentsInClassroom(Integer classroomId);
 
     // TODO: Các method dưới đang trả về void, nên Servlet không biết thao tác thành công hay thất bại

@@ -1,13 +1,11 @@
 package com.student.model;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class ClassroomDTO {
+    // Không giữ danh sách sinh viên trong lớp: quan hệ lớp - sinh viên nằm ở cột students.classroom_id
+    // trong DB. Cần sinh viên của một lớp thì gọi ClassroomService.getStudentsInClassroom().
     private Integer classroomId;
     private String classroomName;
     private Integer quantity;
-    private final List<StudentDTO> students = new ArrayList<>();
 
     public ClassroomDTO() {
     }
@@ -40,18 +38,6 @@ public class ClassroomDTO {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
-    }
-
-    public void addStudent(StudentDTO student) {
-        students.add(student);
-    }
-
-    public void removeStudent(StudentDTO student) {
-        students.remove(student);
-    }
-
-    public List<StudentDTO> getStudents() {
-        return students;
     }
 
     @Override

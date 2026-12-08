@@ -2,6 +2,8 @@ package com.student.service.impl;
 
 import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
+import com.student.exception.ConflictException;
+import com.student.exception.NotFoundException;
 import com.student.model.ClassroomDTO;
 import com.student.model.StudentDTO;
 import com.student.service.ClassroomService;
@@ -82,7 +84,8 @@ public class ClassroomServiceImpl implements ClassroomService {
                     classroomDAO.findById(classroomDTO.getClassroomId());
 
             if (classroomOptional.isEmpty()) {
-                throw new IllegalArgumentException("Lop hoc khong ton tai!");
+                // NotFoundException: REST Controller trả 404; View Controller vẫn bắt như IllegalArgumentException.
+                throw new NotFoundException("Lop hoc khong ton tai!");
             }
 
             classroomDAO.update(classroomDTO);
@@ -102,11 +105,13 @@ public class ClassroomServiceImpl implements ClassroomService {
                     classroomDAO.findById(classroomId);
 
             if (classroomOptional.isEmpty()) {
-                throw new IllegalArgumentException("Lop hoc khong ton tai!");
+                // NotFoundException: REST Controller trả 404; View Controller vẫn bắt như IllegalArgumentException.
+                throw new NotFoundException("Lop hoc khong ton tai!");
             }
 
             if (studentDAO.existsByClassroomId(classroomId)) {
-                throw new IllegalArgumentException(
+                // ConflictException: REST Controller trả 409.
+                throw new ConflictException(
                         "Lop hoc dang co sinh vien, khong the xoa!");
             }
 

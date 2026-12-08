@@ -17,6 +17,8 @@
     <p style="color: red;"><c:out value="${sessionScope.error}"/></p>
     <c:remove var="error" scope="session"/>
 </c:if>
+<%-- Vùng thông báo cho JavaScript (classroom-list.js) khi xoá bằng Fetch; ẩn cho tới khi có nội dung. --%>
+<p id="js-message" hidden></p>
 
 <p>
     <a href="${pageContext.request.contextPath}/classrooms?action=add">
@@ -31,7 +33,9 @@
     </c:when>
 
     <c:otherwise>
-        <table border="1" cellpadding="8" cellspacing="0">
+        <%-- data-api-url: JSP tính sẵn URL API (có contextPath) để JS đọc qua table.dataset.apiUrl. --%>
+        <table id="classroom-table" border="1" cellpadding="8" cellspacing="0"
+               data-api-url="${pageContext.request.contextPath}/api/classrooms">
             <thead>
             <tr>
                 <th>Mã lớp</th>
@@ -61,9 +65,13 @@
 
                         <%-- Xoá dùng POST (không dùng link GET): GET chỉ nên dùng để đọc dữ liệu;
                              link GET có thể bị trình duyệt/bot tự truy cập và xoá nhầm. --%>
+                        <%-- class + data-id để JS nhận ra form xoá và biết id cần gọi DELETE /api/classrooms/{id}.
+                             Không có JS thì form vẫn POST như cũ. --%>
                         <form action="${pageContext.request.contextPath}/classrooms"
                               method="post"
-                              style="display:inline;">
+                              style="display:inline;"
+                              class="js-delete-form"
+                              data-id="${classroom.classroomId}">
 
                             <input type="hidden" name="action" value="delete">
                             <input type="hidden" name="classroomId"
@@ -81,4 +89,8 @@
         </table>
     </c:otherwise>
 </c:choose>
+
+<%-- api.js (hàm gọi API dùng chung) phải nạp TRƯỚC classroom-list.js (dùng apiRequest). --%>
+<script src="${pageContext.request.contextPath}/static/js/api.js"></script>
+<script src="${pageContext.request.contextPath}/static/js/classroom-list.js"></script>
 <%@ include file="/WEB-INF/views/layout/footer.jsp" %>

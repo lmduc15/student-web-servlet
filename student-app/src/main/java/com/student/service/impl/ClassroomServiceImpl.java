@@ -56,8 +56,8 @@ public class ClassroomServiceImpl implements ClassroomService {
     @Override
     public void addClassroom(ClassroomDTO classroomDTO) {
         if (classroomDTO == null
-                || classroomDTO.getClassName() == null
-                || classroomDTO.getClassName().isBlank()) {
+                || classroomDTO.getClassroomName() == null
+                || classroomDTO.getClassroomName().isBlank()) {
             throw new IllegalArgumentException("Thong tin lop hoc khong hop le!");
         }
 
@@ -72,8 +72,8 @@ public class ClassroomServiceImpl implements ClassroomService {
     public void updateClassroom(ClassroomDTO classroomDTO) {
         if (classroomDTO == null
                 || classroomDTO.getClassroomId() == null
-                || classroomDTO.getClassName() == null
-                || classroomDTO.getClassName().isBlank()) {
+                || classroomDTO.getClassroomName() == null
+                || classroomDTO.getClassroomName().isBlank()) {
             throw new IllegalArgumentException("Thong tin lop hoc khong hop le!");
         }
 

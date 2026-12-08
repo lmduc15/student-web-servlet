@@ -4,9 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ClassroomDTO {
-    // TODO (convention): field là classroomId nhưng getter là getClassroomIdId().
-    //   Trong JSP, EL tìm theo tên getter: ${classroom.classId} chạy, ${classroom.classroomId} thì KHÔNG.
-    //   Cân nhắc đổi thành getClassroomId()/getClassroomName() cho khớp field (nhớ sửa chỗ gọi).
     private Integer classroomId;
     private String classroomName;
     private Integer quantity;
@@ -29,11 +26,11 @@ public class ClassroomDTO {
         this.classroomId = classroomId;
     }
 
-    public String getClassName() {
+    public String getClassroomName() {
         return classroomName;
     }
 
-    public void setClassName(String classroomName) {
+    public void setClassroomName(String classroomName) {
         this.classroomName = classroomName;
     }
 

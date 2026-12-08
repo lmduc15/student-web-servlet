@@ -42,7 +42,7 @@
                     <td>${student.studentId}</td>
                     <td>${student.name}</td>
                     <td>${student.age}</td>
-                    <td>${student.classroom.className}</td>
+                    <td>${student.classroom.classroomName}</td>
 
                     <td>
                         <a href="${pageContext.request.contextPath}/students?action=edit&id=${student.studentId}">

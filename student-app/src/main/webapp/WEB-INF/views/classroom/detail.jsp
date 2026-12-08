@@ -4,7 +4,7 @@
 <c:set var="pageTitle" value="Sinh viên trong lớp"/>
 <%@ include file="/WEB-INF/views/layout/header.jsp" %>
 <%@ include file="/WEB-INF/views/layout/navbar.jsp" %>
-<h1>Sinh viên trong lớp <c:out value="${classroom.className}"/></h1>
+<h1>Sinh viên trong lớp <c:out value="${classroom.classroomName}"/></h1>
 
 <%-- "classroom" và "students" do ClassroomViewController.showDetail() setAttribute.
      students.size(): EL (từ bản 2.2) cho phép gọi method của object, ở đây là List.size().

@@ -73,7 +73,7 @@
                     value="${classroom.classroomId}"
                     ${classroom.classroomId == student.classroom.classroomId ? 'selected' : ''}
                 >
-                    ${classroom.className}
+                    ${classroom.classroomName}
                 </option>
             </c:forEach>
 

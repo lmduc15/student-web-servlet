@@ -45,9 +45,9 @@
             <c:forEach var="classroom" items="${classrooms}">
                 <tr>
                     <td>${classroom.classroomId}</td>
-                    <%-- EL tìm theo tên getter: getClassName() -> ${classroom.className}.
+                    <%-- EL tìm theo tên getter: getClassroomName() -> ${classroom.classroomName}.
                          c:out escape HTML, tránh việc tên lớp chứa thẻ <script> bị trình duyệt chạy. --%>
-                    <td><c:out value="${classroom.className}"/></td>
+                    <td><c:out value="${classroom.classroomName}"/></td>
                     <td>${classroom.quantity}</td>
 
                     <td>

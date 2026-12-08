@@ -44,7 +44,7 @@
             type="text"
             id="classroomName"
             name="classroomName"
-            value="<c:out value='${classroom.className}'/>"
+            value="<c:out value='${classroom.classroomName}'/>"
             required
         >
     </div>

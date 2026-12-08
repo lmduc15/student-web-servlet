@@ -1,14 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Danh sách lớp học</title>
-</head>
-<body>
+<%-- Layout chung: xem WEB-INF/views/layout/. pageTitle dùng cho thẻ <title> trong header.jsp --%>
+<c:set var="pageTitle" value="Danh sách lớp học"/>
+<%@ include file="/WEB-INF/views/layout/header.jsp" %>
+<%@ include file="/WEB-INF/views/layout/navbar.jsp" %>
 <h1>Danh sách lớp học</h1>
-<p><a href="${pageContext.request.contextPath}/">Trang chủ</a></p>
 
 <%-- Thông báo thành công/lỗi ("flash message"): Controller lưu vào SESSION trước khi redirect.
      Hiển thị xong thì c:remove để F5 lại trang không hiện lại thông báo cũ.
@@ -85,5 +81,4 @@
         </table>
     </c:otherwise>
 </c:choose>
-</body>
-</html>
+<%@ include file="/WEB-INF/views/layout/footer.jsp" %>

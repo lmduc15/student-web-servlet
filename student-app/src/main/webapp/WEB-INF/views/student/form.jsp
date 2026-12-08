@@ -1,13 +1,10 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Thông tin sinh viên</title>
-</head>
-<body>
+<%-- Layout chung: xem WEB-INF/views/layout/. pageTitle dùng cho thẻ <title> trong header.jsp --%>
+<c:set var="pageTitle" value="Thông tin sinh viên"/>
+<%@ include file="/WEB-INF/views/layout/header.jsp" %>
+<%@ include file="/WEB-INF/views/layout/navbar.jsp" %>
 
 <c:choose>
     <c:when test="${student != null}">
@@ -102,5 +99,4 @@
     </a>
 </p>
 
-</body>
-</html>
+<%@ include file="/WEB-INF/views/layout/footer.jsp" %>

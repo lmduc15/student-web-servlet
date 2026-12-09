@@ -52,7 +52,7 @@ Browser → web.xml → Controller → Service → DAO → MySQL
 |---|---|---|---|
 | 0 | Audit repo, lập kế hoạch | Xong | — |
 | 1 | `StudentServlet` → `controller.view.StudentViewController` + sửa lỗi listener | Xong, đã test | `8881aad` (gộp với Phase 2) |
-| 2 | `ClassroomViewController` + JSP Classroom | Xong, đã test | `8881aad` (gộp với Phase 1) |
+| 2 | `ClassroomRestController` + JSP Classroom | Xong, đã test | `8881aad` (gộp với Phase 1) |
 | 3 | Layout JSP dùng chung (`header`, `navbar`, `footer`) | Xong, đã test | `2656f83` |
 | — | Đổi tên `getClassName`/`setClassName` → `getClassroomName`/`setClassroomName` (ngoài kế hoạch, chuẩn bị cho JSON) | Xong, đã review + test | `17650b8` |
 | — | Xoá field `students` thừa khỏi `ClassroomDTO` (ngoài kế hoạch) | Xong, đã test | `f8c9de8` |
@@ -88,7 +88,7 @@ controller/
 ## 3. Phase 1 — Tách Student View Controller
 
 ### Mục tiêu
-Đổi `StudentServlet` thành `StudentViewController` trong package `controller.view`. **Không đổi logic, URL, attribute, đường dẫn JSP.**
+Đổi `StudentServlet` thành `StudentRestController` trong package `controller.view`. **Không đổi logic, URL, attribute, đường dẫn JSP.**
 
 ### Thay đổi
 
@@ -127,7 +127,7 @@ Hoàn thiện CRUD + trang chi tiết cho lớp học tại `/classrooms`, dùng
 | File | Thay đổi |
 |---|---|
 | `controller/ClassroomServlet.java` → `controller/view/ClassroomViewController.java` | `git mv` rồi viết toàn bộ xử lý GET/POST, có comment |
-| `WEB-INF/web.xml` | Trỏ `/classrooms` sang `ClassroomViewController` |
+| `WEB-INF/web.xml` | Trỏ `/classrooms` sang `ClassroomRestController` |
 | `dao/StudentDAO.java`, `dao/impl/StudentDAOImpl.java` | Thêm `findByClassroomId(Integer)` (JOIN giống `findAll()` + `WHERE s.classroom_id = ?`) |
 | `service/ClassroomService.java`, `service/impl/ClassroomServiceImpl.java` | Thêm `getStudentsInClassroom(Integer)` |
 | `views/classroom/list.jsp` | Bảng lớp, flash message, nút Xoá dạng form POST |
@@ -391,9 +391,9 @@ Phát hiện trong quá trình làm, **chưa sửa** vì ngoài phạm vi các p
 
 | # | Vấn đề | Ở đâu |
 |---|---|---|
-| 1 | Form thêm sinh viên bắt nhập mã nhưng DB tự tăng → mã nhập bị bỏ qua | `student/form.jsp`, `StudentViewController` |
-| 2 | `/students` văng trang 500 khi nhập sai (chữ vào ô số, id không tồn tại khi sửa/xoá) | `StudentViewController` |
-| 3 | Thêm/sửa sinh viên với lớp không tồn tại → redirect im lặng, không báo lỗi | `StudentViewController` |
+| 1 | Form thêm sinh viên bắt nhập mã nhưng DB tự tăng → mã nhập bị bỏ qua | `student/form.jsp`, `StudentRestController` |
+| 2 | `/students` văng trang 500 khi nhập sai (chữ vào ô số, id không tồn tại khi sửa/xoá) | `StudentRestController` |
+| 3 | Thêm/sửa sinh viên với lớp không tồn tại → redirect im lặng, không báo lỗi | `StudentRestController` |
 | 4 | Lỗi DB (`RuntimeException` bọc `SQLException`) → trang 500 ở cả hai controller | Controller |
 | 5 | Thông báo lỗi từ Service không dấu (`"Lop hoc khong ton tai!"`) | `*ServiceImpl` |
 | 6 | Service không kiểm tra sĩ số âm/0 (form có `min="1"` nhưng gửi request trực tiếp vẫn lọt) | `ClassroomServiceImpl` |

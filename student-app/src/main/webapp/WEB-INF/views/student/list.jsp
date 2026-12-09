@@ -1,5 +1,4 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
 <!DOCTYPE html>
 <html lang="vi">
@@ -8,70 +7,92 @@
     <title>Danh sách sinh viên</title>
 </head>
 <body>
+
 <h1>Danh sách sinh viên</h1>
-<p><a href="${pageContext.request.contextPath}/">Trang chủ</a></p>
 
-<%-- TODO: Hiển thị thông báo thành công/lỗi (nếu có) do Servlet gửi sang --%>
-<%-- TODO: Link tới form thêm sinh viên --%>
+<p>
+    <a href="${pageContext.request.contextPath}/">Trang chủ</a>
+</p>
 
-<%-- TODO: Bảng danh sách sinh viên: Mã, Tên, Tuổi, Lớp, Thao tác (Sửa / Xoá) --%>
-<%-- TODO: Trường hợp danh sách rỗng thì hiển thị gì? --%>
-<%-- TODO: Nút Xoá nên gửi bằng GET hay POST? Vì sao? --%>
 <p>
     <a href="${pageContext.request.contextPath}/students?action=add">
         + Thêm sinh viên
     </a>
 </p>
 
-<c:choose>
-    <c:when test="${empty list}">
-        <p>Chưa có sinh viên nào.</p>
-    </c:when>
+<table border="1" cellpadding="8" cellspacing="0">
+    <thead>
+    <tr>
+        <th>Mã sinh viên</th>
+        <th>Họ tên</th>
+        <th>Tuổi</th>
+        <th>Lớp học</th>
+    </tr>
+    </thead>
 
-    <c:otherwise>
-        <table border="1" cellpadding="8" cellspacing="0">
-            <thead>
-            <tr>
-                <th>Mã sinh viên</th>
-                <th>Họ tên</th>
-                <th>Tuổi</th>
-                <th>Lớp học</th>
-                <th>Thao tác</th>
-            </tr>
-            </thead>
+    <tbody id="student-list">
+    </tbody>
+</table>
 
-            <tbody>
-            <c:forEach var="student" items="${list}">
-                <tr>
-                    <td>${student.studentId}</td>
-                    <td>${student.name}</td>
-                    <td>${student.age}</td>
-                    <td>${student.classroom.className}</td>
-
-                    <td>
-                        <a href="${pageContext.request.contextPath}/students?action=edit&id=${student.studentId}">
-                            Sửa
-                        </a>
-
-                        <form action="${pageContext.request.contextPath}/students"
-                              method="post"
-                              style="display:inline;">
-
-                            <input type="hidden" name="action" value="delete">
-                            <input type="hidden" name="studentId"
-                                   value="${student.studentId}">
-
-                            <button type="submit"
-                                    onclick="return confirm('Bạn có chắc chắn muốn xóa sinh viên này?');">
-                                Xóa
-                            </button>
-                        </form>
-                    </td>
-                </tr>
-            </c:forEach>
-            </tbody>
-        </table>
-    </c:otherwise>
-</c:choose>
 </body>
+<script>
+    fetch("${pageContext.request.contextPath}/api/students")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Không thể tải danh sách sinh viên");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const studentList = document.getElementById("student-list");
+
+            if (data.length === 0) {
+                studentList.innerHTML =
+                    '<tr><td colspan="4">Chưa có sinh viên nào.</td></tr>';
+                return;
+            }
+
+            data.forEach(student => {
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>\${student.studentId}</td>
+                    <td>\${student.name}</td>
+                    <td>\${student.age}</td>
+                    <td>\${student.classroom?.className ?? "Chưa có lớp"}</td>
+                    <td>
+                        <button type="button" onclick="editStudent(\${student.studentId})">
+                            Sửa
+                        </button>
+                        <button type="button" onclick="deleteStudent(\${student.studentId})">
+                            Xóa
+                        </button>
+                    </td>
+`;
+
+
+                studentList.appendChild(row);
+            });
+        })
+        .catch(error => {
+            console.error("Lỗi:", error);
+            document.getElementById("student-list").innerHTML =
+                '<tr><td colspan="4">Không thể tải danh sách sinh viên.</td></tr>';
+        });
+
+    function editStudent(studentId) {
+        console.log("Edit student ID:", studentId);
+        alert("Chức năng sửa sinh viên ID: " + studentId + " chưa được triển khai.");
+    }
+
+    function deleteStudent(studentId) {
+        const confirmed = confirm("Bạn có chắc chắn muốn xóa sinh viên ID: " + studentId + "?");
+
+        if (confirmed) {
+            console.log("Delete student ID:", studentId);
+            alert("Chức năng xóa sinh viên ID: " + studentId + " chưa được triển khai.");
+        }
+    }
+
+</script>
 </html>

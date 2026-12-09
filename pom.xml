@@ -57,13 +57,6 @@
                 <artifactId>HikariCP</artifactId>
                 <version>7.1.0</version>
             </dependency>
-            <!-- Jackson 3: chuyển object Java <-> JSON cho REST Controller (package tools.jackson.*).
-                 Jackson 2 dùng package com.fasterxml.jackson.* — đọc tài liệu/StackOverflow cần để ý bản nào. -->
-            <dependency>
-                <groupId>tools.jackson.core</groupId>
-                <artifactId>jackson-databind</artifactId>
-                <version>3.3.0</version>
-            </dependency>
         </dependencies>
     </dependencyManagement>
 

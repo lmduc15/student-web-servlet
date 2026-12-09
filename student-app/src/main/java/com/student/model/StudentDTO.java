@@ -51,7 +51,7 @@ public class StudentDTO {
     // TODO: toString() sẽ ném NullPointerException nếu studentClass == null. Trên web có còn cần toString() không?
     @Override
     public String toString() {
-        return "Id: " + studentId + ", Tên: " + name + ", Tuổi: " + age + ", Lớp: " + studentClass.getClassroomName();
+        return "Id: " + studentId + ", Tên: " + name + ", Tuổi: " + age + ", Lớp: " + studentClass.getClassName();
     }
 
 }

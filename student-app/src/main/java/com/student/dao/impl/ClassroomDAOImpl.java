@@ -71,7 +71,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
         try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
 
-            ps.setString(1, classroomDTO.getClassroomName());
+            ps.setString(1, classroomDTO.getClassName());
             ps.setInt(2, classroomDTO.getQuantity());
 
             int affectedRows = ps.executeUpdate();
@@ -97,7 +97,7 @@ public class ClassroomDAOImpl implements ClassroomDAO {
         try (Connection connection = dataSource.getConnection();
              PreparedStatement ps = connection.prepareStatement(sql)) {
 
-            ps.setString(1, classroomDTO.getClassroomName());
+            ps.setString(1, classroomDTO.getClassName());
             ps.setInt(2, classroomDTO.getQuantity());
             ps.setInt(3, classroomDTO.getClassroomId());
 

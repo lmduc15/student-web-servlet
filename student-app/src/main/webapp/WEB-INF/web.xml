@@ -8,41 +8,24 @@
 
     <display-name>Student Management Web</display-name>
 
-<!--    Embedded Tomcat (xem Main) không quét annotation @WebListener trong target/classes-->
-    <listener>
-        <listener-class>com.student.config.DatabaseContextListener</listener-class>
-    </listener>
-
     <!-- ===== Student ===== -->
     <servlet>
-        <servlet-name>StudentViewController</servlet-name>
-        <servlet-class>com.student.controller.view.StudentViewController</servlet-class>
+        <servlet-name>StudentServlet</servlet-name>
+        <servlet-class>com.student.controller.StudentServlet</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>StudentViewController</servlet-name>
+        <servlet-name>StudentServlet</servlet-name>
         <url-pattern>/students</url-pattern>
     </servlet-mapping>
 
     <!-- ===== Classroom ===== -->
     <servlet>
-        <servlet-name>ClassroomViewController</servlet-name>
-        <servlet-class>com.student.controller.view.ClassroomViewController</servlet-class>
+        <servlet-name>ClassroomServlet</servlet-name>
+        <servlet-class>com.student.controller.ClassroomServlet</servlet-class>
     </servlet>
     <servlet-mapping>
-        <servlet-name>ClassroomViewController</servlet-name>
+        <servlet-name>ClassroomServlet</servlet-name>
         <url-pattern>/classrooms</url-pattern>
-    </servlet-mapping>
-
-    <!-- ===== REST API (trả JSON, JavaScript Fetch trong JSP gọi tới) =====
-         "/api/classrooms/*" khớp cả /api/classrooms lẫn /api/classrooms/7, /api/classrooms/7/students;
-         phần sau /api/classrooms đọc bằng req.getPathInfo(). -->
-    <servlet>
-        <servlet-name>ClassroomRestController</servlet-name>
-        <servlet-class>com.student.controller.rest.ClassroomRestController</servlet-class>
-    </servlet>
-    <servlet-mapping>
-        <servlet-name>ClassroomRestController</servlet-name>
-        <url-pattern>/api/classrooms/*</url-pattern>
     </servlet-mapping>
 
     <welcome-file-list>

@@ -1,11 +1,15 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 
-<%-- Layout chung: xem WEB-INF/views/layout/. pageTitle dùng cho thẻ <title> trong header.jsp --%>
-<c:set var="pageTitle" value="Danh sách sinh viên"/>
-<%@ include file="/WEB-INF/views/layout/header.jsp" %>
-<%@ include file="/WEB-INF/views/layout/navbar.jsp" %>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Danh sách sinh viên</title>
+</head>
+<body>
 <h1>Danh sách sinh viên</h1>
+<p><a href="${pageContext.request.contextPath}/">Trang chủ</a></p>
 
 <%-- TODO: Hiển thị thông báo thành công/lỗi (nếu có) do Servlet gửi sang --%>
 <%-- TODO: Link tới form thêm sinh viên --%>
@@ -42,7 +46,7 @@
                     <td>${student.studentId}</td>
                     <td>${student.name}</td>
                     <td>${student.age}</td>
-                    <td>${student.classroom.classroomName}</td>
+                    <td>${student.classroom.className}</td>
 
                     <td>
                         <a href="${pageContext.request.contextPath}/students?action=edit&id=${student.studentId}">
@@ -69,4 +73,5 @@
         </table>
     </c:otherwise>
 </c:choose>
-<%@ include file="/WEB-INF/views/layout/footer.jsp" %>
+</body>
+</html>

@@ -1,11 +1,16 @@
 package com.student.model;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ClassroomDTO {
-    // Không giữ danh sách sinh viên trong lớp: quan hệ lớp - sinh viên nằm ở cột students.classroom_id
-    // trong DB. Cần sinh viên của một lớp thì gọi ClassroomService.getStudentsInClassroom().
+    // TODO (convention): field là classroomId nhưng getter là getClassroomIdId().
+    //   Trong JSP, EL tìm theo tên getter: ${classroom.classId} chạy, ${classroom.classroomId} thì KHÔNG.
+    //   Cân nhắc đổi thành getClassroomId()/getClassroomName() cho khớp field (nhớ sửa chỗ gọi).
     private Integer classroomId;
     private String classroomName;
     private Integer quantity;
+    private final List<StudentDTO> students = new ArrayList<>();
 
     public ClassroomDTO() {
     }
@@ -24,11 +29,11 @@ public class ClassroomDTO {
         this.classroomId = classroomId;
     }
 
-    public String getClassroomName() {
+    public String getClassName() {
         return classroomName;
     }
 
-    public void setClassroomName(String classroomName) {
+    public void setClassName(String classroomName) {
         this.classroomName = classroomName;
     }
 
@@ -38,6 +43,18 @@ public class ClassroomDTO {
 
     public void setQuantity(Integer quantity) {
         this.quantity = quantity;
+    }
+
+    public void addStudent(StudentDTO student) {
+        students.add(student);
+    }
+
+    public void removeStudent(StudentDTO student) {
+        students.remove(student);
+    }
+
+    public List<StudentDTO> getStudents() {
+        return students;
     }
 
     @Override

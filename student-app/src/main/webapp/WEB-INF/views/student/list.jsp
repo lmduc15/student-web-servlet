@@ -1,18 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="UTF-8">
-    <title>Danh sách sinh viên</title>
-</head>
-<body>
+<jsp:include page="/WEB-INF/views/common/header.jsp" />
 
-<h1>Danh sách sinh viên</h1>
-
-<p>
-    <a href="${pageContext.request.contextPath}/">Trang chủ</a>
-</p>
+<h2>Danh sách sinh viên</h2>
 
 <p>
     <a href="${pageContext.request.contextPath}/students?action=add">
@@ -27,6 +17,7 @@
         <th>Họ tên</th>
         <th>Tuổi</th>
         <th>Lớp học</th>
+        <th>Thao tác</th>
     </tr>
     </thead>
 
@@ -34,7 +25,6 @@
     </tbody>
 </table>
 
-</body>
 <script>
     fetch("${pageContext.request.contextPath}/api/students")
         .then(response => {
@@ -48,7 +38,7 @@
 
             if (data.length === 0) {
                 studentList.innerHTML =
-                    '<tr><td colspan="4">Chưa có sinh viên nào.</td></tr>';
+                    '<tr><td colspan="5">Chưa có sinh viên nào.</td></tr>';
                 return;
             }
 
@@ -61,15 +51,17 @@
                     <td>\${student.age}</td>
                     <td>\${student.classroom?.className ?? "Chưa có lớp"}</td>
                     <td>
-                        <button type="button" onclick="editStudent(\${student.studentId})">
+                        <button type="button"
+                                onclick="editStudent(\${student.studentId})">
                             Sửa
                         </button>
-                        <button type="button" onclick="deleteStudent(\${student.studentId})">
+
+                        <button type="button"
+                                onclick="deleteStudent(\${student.studentId})">
                             Xóa
                         </button>
                     </td>
-`;
-
+                `;
 
                 studentList.appendChild(row);
             });
@@ -77,7 +69,7 @@
         .catch(error => {
             console.error("Lỗi:", error);
             document.getElementById("student-list").innerHTML =
-                '<tr><td colspan="4">Không thể tải danh sách sinh viên.</td></tr>';
+                '<tr><td colspan="5">Không thể tải danh sách sinh viên.</td></tr>';
         });
 
     function editStudent(studentId) {
@@ -86,13 +78,15 @@
     }
 
     function deleteStudent(studentId) {
-        const confirmed = confirm("Bạn có chắc chắn muốn xóa sinh viên ID: " + studentId + "?");
+        const confirmed = confirm(
+            "Bạn có chắc chắn muốn xóa sinh viên ID: " + studentId + "?"
+        );
 
         if (confirmed) {
             console.log("Delete student ID:", studentId);
             alert("Chức năng xóa sinh viên ID: " + studentId + " chưa được triển khai.");
         }
     }
-
 </script>
-</html>
+
+<jsp:include page="/WEB-INF/views/common/footer.jsp" />

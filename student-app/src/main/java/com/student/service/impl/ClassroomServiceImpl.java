@@ -1,10 +1,14 @@
 package com.student.service.impl;
 
+import com.student.config.DatabaseConnection;
 import com.student.dao.ClassroomDAO;
 import com.student.dao.StudentDAO;
+import com.student.dao.impl.ClassroomDAOImpl;
+import com.student.dao.impl.StudentDAOImpl;
 import com.student.model.ClassroomDTO;
 import com.student.service.ClassroomService;
 
+import javax.sql.DataSource;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
@@ -14,9 +18,11 @@ public class ClassroomServiceImpl implements ClassroomService {
     private final ClassroomDAO classroomDAO;
     private final StudentDAO studentDAO;
 
-    public ClassroomServiceImpl(ClassroomDAO classroomDAO, StudentDAO studentDAO) {
-        this.classroomDAO = classroomDAO;
-        this.studentDAO = studentDAO;
+    // service tự tạo DAO, không inject DAO ở controller
+    public ClassroomServiceImpl() {
+        DataSource dataSource = DatabaseConnection.getDataSource();
+        this.classroomDAO = new ClassroomDAOImpl(dataSource);
+        this.studentDAO = new StudentDAOImpl(dataSource);
     }
 
     @Override

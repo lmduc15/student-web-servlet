@@ -28,15 +28,15 @@ public class DBTest {
             ClassroomDAO classroomDAO = new ClassroomDAOImpl(dataSource);
             StudentDAO studentDAO = new StudentDAOImpl(dataSource);
 
-            ClassroomService classroomService =
-                    new ClassroomServiceImpl(classroomDAO, studentDAO);
-
-            StudentService studentService =
-                    new StudentServiceImpl(studentDAO, classroomService);
+//            ClassroomService classroomService =
+//                    new ClassroomServiceImpl(classroomDAO, studentDAO);
+//
+//            StudentService studentService =
+//                    new StudentServiceImpl(studentDAO, classroomService);
 
 //            testUpdateStudentNotFound(studentService);
 //            testDeleteClassroomWithStudents(classroomService);
-            testDeleteStudentNotFound(studentService);
+//            testDeleteStudentNotFound(studentService);
         } finally {
             DatabaseConnection.close();
         }

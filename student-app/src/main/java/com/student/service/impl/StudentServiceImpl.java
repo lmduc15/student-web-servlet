@@ -1,11 +1,14 @@
 package com.student.service.impl;
 
+import com.student.config.DatabaseConnection;
 import com.student.dao.StudentDAO;
+import com.student.dao.impl.StudentDAOImpl;
 import com.student.model.ClassroomDTO;
 import com.student.model.StudentDTO;
 import com.student.service.ClassroomService;
 import com.student.service.StudentService;
 
+import javax.sql.DataSource;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
@@ -15,9 +18,10 @@ public class StudentServiceImpl implements StudentService {
     private final StudentDAO studentDAO;
     private final ClassroomService classroomService ;
 
-    public StudentServiceImpl(StudentDAO studentDAO, ClassroomService classroomService) {
-        this.studentDAO = studentDAO;
-        this.classroomService = classroomService;
+    public StudentServiceImpl() {
+        DataSource dataSource = DatabaseConnection.getDataSource();
+        this.studentDAO = new StudentDAOImpl(dataSource);
+        this.classroomService = new ClassroomServiceImpl();
     }
 
     @Override

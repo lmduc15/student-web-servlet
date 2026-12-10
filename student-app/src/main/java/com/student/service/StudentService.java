@@ -18,7 +18,7 @@ public interface StudentService {
     List<StudentDTO> getStudents();
 
     // TODO: Giống ClassroomService: chọn cách báo kết quả thành công/thất bại cho Servlet.
-    void addStudent(StudentDTO studentDTO);
+    StudentDTO addStudent(StudentDTO studentDTO);
 
     void updateStudent(StudentDTO studentDTO);
 

@@ -43,7 +43,7 @@ public class StudentServiceImpl implements StudentService {
     }
 
     @Override
-    public void addStudent(StudentDTO studentDTO) {
+    public StudentDTO addStudent(StudentDTO studentDTO) {
         if (studentDTO == null || studentDTO.getClassroom() == null) {
             throw new IllegalArgumentException("Thong tin sinh vien khong hop le!");
         }
@@ -54,11 +54,16 @@ public class StudentServiceImpl implements StudentService {
         }
         try {
             studentDAO.save(studentDTO);
+            return studentDTO;
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
     }
 
+    /**
+     * card
+     * @param studentDTO
+     */
     @Override
     public void updateStudent(StudentDTO studentDTO) {
         if (studentDTO == null

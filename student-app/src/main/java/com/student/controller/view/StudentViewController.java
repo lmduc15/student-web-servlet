@@ -14,5 +14,6 @@ public class StudentViewController extends HttpServlet {
             throws ServletException, IOException {
         req.getRequestDispatcher("/WEB-INF/views/student/list.jsp").forward(req, resp);
 
+
     }
 }

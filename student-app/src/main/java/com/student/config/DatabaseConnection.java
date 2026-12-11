@@ -15,7 +15,7 @@ public class DatabaseConnection {
     public static synchronized void initialize() {
         if (dataSource == null) {
             HikariConfig config = new HikariConfig();
-            config.setJdbcUrl("jdbc:mysql://localhost:3307/student_management");
+             //TODO chưa đưa ra file config
             config.setUsername("student_app");
             config.setPassword(System.getenv("MYSQL_PASSWORD"));
             config.setMaximumPoolSize(10);

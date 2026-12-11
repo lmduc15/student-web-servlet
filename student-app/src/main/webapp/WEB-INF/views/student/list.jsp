@@ -1,6 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 
-<jsp:include page="/WEB-INF/views/common/header.jsp" />
+<jsp:include page="/WEB-INF/views/common/header.jsp"/>
 
 <h2>Danh sách sinh viên</h2>
 
@@ -45,6 +45,7 @@
             data.forEach(student => {
                 const row = document.createElement("tr");
 
+                row.dataset.studentId = student.studentId;
                 row.innerHTML = `
                     <td>\${student.studentId}</td>
                     <td>\${student.name}</td>
@@ -78,15 +79,34 @@
     }
 
     function deleteStudent(studentId) {
+
         const confirmed = confirm(
             "Bạn có chắc chắn muốn xóa sinh viên ID: " + studentId + "?"
         );
 
-        if (confirmed) {
-            console.log("Delete student ID:", studentId);
-            alert("Chức năng xóa sinh viên ID: " + studentId + " chưa được triển khai.");
+        if (!confirmed) {
+            return
         }
+        fetch(
+            "${pageContext.request.contextPath}/api/students/" + studentId,
+            {
+                method: "DELETE"
+            }
+        )
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error("Không thể xoá sinh viên" + studentId);
+                }
+                const row = document.querySelector('tr[data-student-id="' + studentId + '"]');
+                if (row) {
+                    row.remove();
+                }
+            })
+            .catch(error => {
+                console.error(error);
+                alert(error.message)
+            })
     }
 </script>
 
-<jsp:include page="/WEB-INF/views/common/footer.jsp" />
+<jsp:include page="/WEB-INF/views/common/footer.jsp"/>
